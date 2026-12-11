@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Astra
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Astra is a compact chat interface for trying out an AI conversation without needing a key just to get started. In demo mode, it replies with a few local sample responses; add an OpenAI key to switch to live completions.
 
-Currently, two official plugins are available:
+The UI is intentionally quiet: one conversation, a few starter prompts, and no setup screen between opening the app and sending a message. It works on narrow screens too.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Without an API key, the app stays in demo mode. To try live responses, copy `.env.example` to `.env.local`, set `VITE_OPENAI_API_KEY`, and restart Vite:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```env
+VITE_OPENAI_API_KEY=your_key
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Keep this in development only.** Vite exposes `VITE_` variables in the browser bundle. For a public deployment, send requests through a backend that stores the key server-side.
 
+## A few implementation notes
+
+- React and TypeScript handle the chat state and message types; Vite serves and builds the app.
+- Replies render Markdown, and the message list follows new messages as they arrive.
+- The local demo responses are intentionally simple—they make the interface usable without pretending to be a live model.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
 ```
